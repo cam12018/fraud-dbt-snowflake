@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_transactions
+    description: "Cleaned transactions from the raw feed."
+    columns:
+      - name: txn_id
+        description: "Unique transaction identifier."
+        data_tests:
+          - unique
+          - not_null
+      - name: account_id
+        data_tests:
+          - not_null
+      - name: txn_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['TRANSFER', 'PAYMENT', 'CASH_OUT', 'DEBIT']
