@@ -4,5 +4,6 @@ select
     txn_ts,
     amount,
     txn_type,
-    is_fraud::boolean as is_fraud
+    is_fraud::boolean as is_fraud,
+    updated_at
 from {{ source('raw', 'transactions') }}
